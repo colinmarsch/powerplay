@@ -19,17 +19,22 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import ca.colinmarsch.core.models.PlayerPosition
 import ca.colinmarsch.core.models.Team
 
 @Composable
-fun RosterScreen(team: Team) {
+fun RosterScreen(viewModel: TeamViewModel = viewModel()) {
+    val team: Team by viewModel.uiState.collectAsStateWithLifecycle()
+
     Scaffold(
         modifier = Modifier,
         topBar = {
