@@ -52,7 +52,7 @@ fun RosterScreen(team: Team) {
                 .padding(paddingValues),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            items(items = team.players, key = { it.name }) { player ->
+            items(items = team.players, key = { it.id }) { player ->
                 PlayerRow(
                     modifier = Modifier.padding(horizontal = 16.dp),
                     name = player.name,
